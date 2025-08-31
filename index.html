@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Tienda de Equipos de Tecnología</title>
+    <meta name="description" content="Descubre los mejores equipos tecnológicos al mejor precio. Laptops, smartphones, tablets y accesorios de última generación.">
+    <meta property="og:title" content="TechStore - Tienda de Equipos de Tecnología">
+    <meta property="og:description" content="Descubre los mejores equipos tecnológicos al mejor precio">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+    <script src="function.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="header__nav">
+            <div class="header__brand">
+                <i class="fas fa-microchip header__brand-icon"></i>
+                <span class="header__brand-text">TechStore</span>
+            </div>
+            
+            <div class="header__search header__search--desktop">
+                <div class="search">
+                    <i class="fas fa-search search__icon"></i>
+                    <input 
+                        type="text" 
+                        class="search__input" 
+                        placeholder="Buscar productos de tecnología..."
+                        data-testid="input-search"
+                        id="searchInput"
+                    >
+                </div>
+            </div>
+            
+            <div class="header__actions">
+                <button class="header__theme-toggle" data-testid="button-theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                
+                <button class="header__cart" data-testid="button-cart" id="cartToggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="header__cart-text">Carrito</span>
+                    <span class="header__cart-badge" data-testid="text-cart-count" id="cartBadge">0</span>
+                </button>
+            </div>
+        </nav>
+        
+        <div class="header__search header__search--mobile">
+            <div class="search">
+                <i class="fas fa-search search__icon"></i>
+                <input 
+                    type="text" 
+                    class="search__input" 
+                    placeholder="Buscar productos..."
+                    data-testid="input-search-mobile"
+                    id="searchInputMobile"
+                >
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero__title" data-testid="text-hero-title">
+                Tecnología de Vanguardia
+            </h1>
+            <p class="hero__subtitle" data-testid="text-hero-subtitle">
+                Descubre los mejores equipos tecnológicos al mejor precio
+            </p>
+        </section>
+
+        <div class="content">
+            <aside class="filters" data-testid="card-filters">
+                <div class="filters__header">
+                    <h2 class="filters__title" data-testid="text-filters-title">Filtros</h2>
+                </div>
+                
+                <div class="filters__content">
+                    <div class="filter-group">
+                        <h3 class="filter-group__title" data-testid="text-categories-title">Categoría</h3>
+                        <div class="filter-group__options" id="categoryFilters">
+                            <label class="filter-option">
+                                <input type="checkbox" value="laptops" data-testid="checkbox-category-laptops">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-category-laptops">Laptops</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="smartphones" data-testid="checkbox-category-smartphones">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-category-smartphones">Smartphones</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="tablets" data-testid="checkbox-category-tablets">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-category-tablets">Tablets</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="accessories" data-testid="checkbox-category-accessories">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-category-accessories">Accesorios</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title" data-testid="text-price-title">Rango de Precio</h3>
+                        <div class="filter-group__options" id="priceFilters">
+                            <label class="filter-option">
+                                <input type="checkbox" value="0-500" data-testid="checkbox-price-0-500">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-price-0-500">$0 - $500</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="500-1000" data-testid="checkbox-price-500-1000">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-price-500-1000">$500 - $1,000</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1000-2000" data-testid="checkbox-price-1000-2000">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-price-1000-2000">$1,000 - $2,000</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="2000+" data-testid="checkbox-price-2000+">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-price-2000+">$2,000+</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3 class="filter-group__title" data-testid="text-brands-title">Marca</h3>
+                        <div class="filter-group__options" id="brandFilters">
+                            <label class="filter-option">
+                                <input type="checkbox" value="apple" data-testid="checkbox-brand-apple">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-apple">Apple</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="samsung" data-testid="checkbox-brand-samsung">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-samsung">Samsung</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="dell" data-testid="checkbox-brand-dell">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-dell">Dell</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="hp" data-testid="checkbox-brand-hp">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-hp">HP</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="sony" data-testid="checkbox-brand-sony">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-sony">Sony</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="logitech" data-testid="checkbox-brand-logitech">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-logitech">Logitech</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="lg" data-testid="checkbox-brand-lg">
+                                <span class="filter-option__checkmark"></span>
+                                <span class="filter-option__label" data-testid="label-brand-lg">LG</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="products">
+                <div class="products__header">
+                    <h2 class="products__title" data-testid="text-products-title">Productos Destacados</h2>
+                    <div class="products__sort">
+                        <select class="sort-select" data-testid="select-sort" id="sortSelect">
+                            <option value="featured" data-testid="option-sort-featured">Destacados</option>
+                            <option value="price-low" data-testid="option-sort-price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high" data-testid="option-sort-price-high">Precio: Mayor a Menor</option>
+                            <option value="name" data-testid="option-sort-name">Nombre A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="products__grid" data-testid="grid-products" id="productsGrid">
+                </div>
+                
+                <div class="products__empty" id="noProductsMessage" style="display: none;">
+                    <p data-testid="text-no-products">No se encontraron productos que coincidan con los filtros seleccionados.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__content">
+            <div class="footer__section">
+                <div class="footer__brand">
+                    <i class="fas fa-microchip footer__brand-icon"></i>
+                    <h3 class="footer__brand-text">TechStore</h3>
+                </div>
+                <p class="footer__description">
+                    Tu tienda de confianza para equipos de tecnología de última generación.
+                </p>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__section-title">Productos</h4>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Laptops</a></li>
+                    <li><a href="#" class="footer__link">Smartphones</a></li>
+                    <li><a href="#" class="footer__link">Tablets</a></li>
+                    <li><a href="#" class="footer__link">Accesorios</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__section-title">Soporte</h4>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Centro de Ayuda</a></li>
+                    <li><a href="#" class="footer__link">Garantías</a></li>
+                    <li><a href="#" class="footer__link">Devoluciones</a></li>
+                    <li><a href="#" class="footer__link">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer__section">
+                <h4 class="footer__section-title">Síguenos</h4>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="footer__social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="footer__social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer__bottom">
+            <p>&copy; 2024 TechStore. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__overlay" id="cartOverlay"></div>
+        <div class="cart-modal__content" data-testid="sheet-cart">
+            <div class="cart-modal__header">
+                <h2 class="cart-modal__title" data-testid="text-cart-title">Carrito de Compras</h2>
+                <button class="cart-modal__close" id="cartClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-modal__body">
+                <div class="cart-modal__items" id="cartItems">
+                    <div class="cart-modal__empty" id="cartEmpty" data-testid="text-cart-empty">
+                        <p>Tu carrito está vacío</p>
+                    </div>
+                </div>
+                
+                <div class="cart-modal__footer" id="cartFooter" style="display: none;">
+                    <div class="cart-modal__total">
+                        <p class="cart-modal__total-text" data-testid="text-cart-total" id="cartTotal">$0.00</p>
+                    </div>
+                    <button class="cart-modal__checkout" data-testid="button-checkout" id="checkoutBtn">
+                        Proceder al Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="toast__content" id="toastContent"></div>
+    </div>
+</body>
+</html>
